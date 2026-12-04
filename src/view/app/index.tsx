@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ACCOUNT, SERVER } from '../../utils/config';
 import {
   applyMeetingKitCustomization,
+  ENABLE_EXTRA_USER_INFO,
   footerCustomButtons,
   getMeetingControlUrl,
+  registerExtraUserInfoProvider,
 } from '../../utils/customization';
 // 定制见 src/utils/customization.ts；API 见 docs/customization.md
 import { IUser } from '../../type/index.type';
@@ -48,7 +50,14 @@ function App() {
     const isCurrentAttempt = () => attempt === joinAttempt.current;
     setMeetingState(MeetingState.Meeting);
     try {
-      const { server = SERVER, clientId: cid, clientSecret: cse, extId: eId, layoutMode } = uiMeetingKit.getSettingConfig();
+      const {
+        server = SERVER,
+        serverFailover,
+        clientId: cid,
+        clientSecret: cse,
+        extId: eId,
+        layoutMode,
+      } = uiMeetingKit.getSettingConfig();
       const extId = eId || ACCOUNT.extId;
       const clientId = cid || ACCOUNT.clientId;
       const clientSecret = cse || ACCOUNT.clientSecret;
@@ -60,10 +69,14 @@ function App() {
         clientSecret,
         extId,
         server,
+        serverFailover,
         layout: layoutMode,
         meetingControlUrl: getMeetingControlUrl(),
+        enableExtraUserInfo: ENABLE_EXTRA_USER_INFO,
       });
       if (!isCurrentAttempt()) return;
+
+      registerExtraUserInfoProvider();
 
       /**
        * 重要提示

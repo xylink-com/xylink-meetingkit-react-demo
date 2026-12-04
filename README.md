@@ -4,7 +4,7 @@
 
 技术栈：React + TypeScript + Vite + Tailwind
 
-当前依赖版本：外网 npm 发布的 `@xylink/meetingkit@4.0.11`、`@xylink/xy-rtc-sdk@4.0.11`，来源及校验值通过 `yarn.lock` 锁定。
+当前依赖版本：外网 npm 发布的 `@xylink/meetingkit@4.0.13`、`@xylink/xy-rtc-sdk@4.0.13`，来源及校验值通过 `yarn.lock` 锁定。
 
 ## 准备工作
 

@@ -2,6 +2,7 @@
  * MeetingKit 界面定制示例（三方可复制本文件）
  *
  * 调用时机：createClient 之前执行 applyMeetingKitCustomization()
+ * registerExtraUserInfoProvider：createClient({ enableExtraUserInfo: true }) 之后、makeCall 之前调用
  * footerCustomButtons：传给 <XYMeetingKitComp />（仅 PC）
  * meetingControlUrl：createClient 时传入，配合 #/host 壳页支持专业会控换肤
  *
@@ -20,10 +21,13 @@ export function applyMeetingKitCustomization() {
     enableBgmAudio: false, // 关闭呼叫页背景音乐
   });
 
-  // 设置：隐藏快捷键；关于页隐藏小鱼 Logo / 版本日志 / SDK 驱动行
+  // 设置：隐藏设备页中的「设备列表（隐藏虚拟设备）」项、隐藏快捷键；关于页隐藏小鱼 Logo / 版本日志 / SDK 驱动行
   uiMeetingKit.setSettingConfig({
     appearanceMode: 'light',
     settingMenu: {
+      device: {
+        showVirtualDeviceSetting: false,
+      },
       hotkey: false,
       about: {
         showLogo: false,
@@ -92,3 +96,30 @@ export const footerCustomButtons: XYCustomButtonConfig[] = [
     order: 0,
   },
 ];
+
+/** 会中自定义头像开关（传给 createClient({ enableExtraUserInfo })） */
+export const ENABLE_EXTRA_USER_INFO = true;
+
+/** 示例头像图片地址（支持 https://、data: URL 或 Blob/File；可替换为业务头像接口） */
+const DEMO_AVATAR = [{
+  extUserId: '1',
+  userPicture: 'avatar.png',
+}, {
+  extUserId: '2',
+  userPicture: 'avatar.png',
+}];
+
+/**
+ * 注册/注销会中自定义头像获取函数
+ * 调用时机：createClient({ enableExtraUserInfo: true }) 之后、makeCall 之前
+ */
+export function registerExtraUserInfoProvider() {
+  uiMeetingKit.setExtraUserInfoProvider(
+    ENABLE_EXTRA_USER_INFO
+      ? (extUserId) => {
+          const item = DEMO_AVATAR.find((v) => v.extUserId === extUserId);
+          return item ? { userPicture: item.userPicture } : null;
+        }
+      : null,
+  );
+}

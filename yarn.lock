@@ -498,6 +498,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@mediapipe/tasks-vision@1.0.1":
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.0.1.tgz#7ab992e2415d48e526934abd6390ffc208699fb1"
+  integrity sha512-rvRE2FmAZ6ZxKSw7wq+e+jQDpN3t1B/tD2mJz9SmAzb1msoDkd4dMoE4wAh8Z30Um0PQwLiHr9QtomhmXk3aUQ==
+
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
   resolved "https://registry.yarnpkg.com/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz#7619c2eb21b25483f6d167548b4cfd5a7488c3d5"
@@ -910,15 +915,15 @@
     "@types/babel__core" "^7.20.5"
     react-refresh "^0.17.0"
 
-"@xylink/meetingkit@4.0.11":
-  version "4.0.11"
-  resolved "https://registry.npmjs.org/@xylink/meetingkit/-/meetingkit-4.0.11.tgz#1eb5145605982686778c0c4e6fe8efe44f85122d"
-  integrity sha512-7Sc1d1d8QW+6Is2/8mbc9mYSC7fx+UxyJvVxUjxOW3ncj6k62E/oOs3sEXfT4xFArgjfJLEtbqZP6n2MjvAlsg==
+"@xylink/meetingkit@4.0.13":
+  version "4.0.13"
+  resolved "https://registry.npmjs.org/@xylink/meetingkit/-/meetingkit-4.0.13.tgz#3e54560e544aa04dd55b2faeb3700d7182604c59"
+  integrity sha512-yIxTZGBVKHzVjIYsm4lPBdlJqMRuSl+PF+wAx2VUphIQm0zYKyQ/aPlWGhOUD6B2cGyM5XWiJkug0752Oh7Wfw==
   dependencies:
     "@use-gesture/react" "^10.2.24"
-    "@xylink/xy-rtc-sdk" "^4.0.11"
-    "@xylink/xy-toolkit" "^1.0.2"
-    "@xylink/xy-virtual-background-plugin" "^1.0.1"
+    "@xylink/xy-rtc-sdk" "^4.0.13"
+    "@xylink/xy-toolkit" "^1.0.3"
+    "@xylink/xy-virtual-background-plugin" "^1.0.2"
     "@xylink/xy-whiteboard" "^1.0.3"
     antd "^5.20.0"
     clsx "^2.1.1"
@@ -929,22 +934,24 @@
     tinycolor2 "^1.6.0"
     zustand "^4.5.4"
 
-"@xylink/xy-rtc-sdk@4.0.11", "@xylink/xy-rtc-sdk@^4.0.11":
-  version "4.0.11"
-  resolved "https://registry.npmjs.org/@xylink/xy-rtc-sdk/-/xy-rtc-sdk-4.0.11.tgz#2a7bb0b80cd1d5d7b1647a1fa9cb927c8bf34098"
-  integrity sha512-LKB7+QzhXnIUmU7G93/oRJrok37Y4LlywEvSSXCudH5wciUWCXd41PuItbyv2AFmp7IY5wMh1pd6YgHOCq3Msg==
+"@xylink/xy-rtc-sdk@4.0.13", "@xylink/xy-rtc-sdk@^4.0.13":
+  version "4.0.13"
+  resolved "https://registry.npmjs.org/@xylink/xy-rtc-sdk/-/xy-rtc-sdk-4.0.13.tgz#8cb956acb7615ea280db913e054c0075082be9a4"
+  integrity sha512-nKGy62l4J2+fF9UAsANMHtA8hE99HXJlAKaFIzQ2BagsNC258WxP6sDW4aLA9FhSNHyYNr8ENpSv4IJBqtM8ug==
 
-"@xylink/xy-toolkit@^1.0.2":
-  version "1.0.2"
-  resolved "https://registry.npmjs.org/@xylink/xy-toolkit/-/xy-toolkit-1.0.2.tgz#b420893058ca968d7a21434e1e044c0576ddd1ba"
-  integrity sha512-VeG08G1gXkdQ8f3ceSEMnAuAVgzWQWuSxjt6sROgVs/GP+IAxO8+TpbddLtgo+TCvbQDXFuDPuBn3y7gh23mJg==
+"@xylink/xy-toolkit@^1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmjs.org/@xylink/xy-toolkit/-/xy-toolkit-1.0.3.tgz#e25fd38a422733a43ceaacf0a40bce335a360a54"
+  integrity sha512-4XA8rzrFA2Mk/qUYQ8ZBnXAw/GgPkJFDw3h35RS3QP1K22WFd40jYd2kH3uxPMlDKsf1IDctEM8NJbWNhL0/aw==
   dependencies:
     core-js "3"
 
-"@xylink/xy-virtual-background-plugin@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/@xylink/xy-virtual-background-plugin/-/xy-virtual-background-plugin-1.0.1.tgz#776ba085b231d295aa57cb2459e3c03195c18d51"
-  integrity sha512-UCtCq3m23caZSHX7cuaSoUCNmeutDEHR6I1qHNWJKx3kXETE1WyYQcuxA/dckZl19kPsuCdMjX1/N2BK/UckRQ==
+"@xylink/xy-virtual-background-plugin@^1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@xylink/xy-virtual-background-plugin/-/xy-virtual-background-plugin-1.0.2.tgz#dea8b44a4d747ef9cc0f463512df8be6e604cf32"
+  integrity sha512-GHkSOWJkAfmD6RNhm/7zDBJnKShCDgpv9g9rthW2G/VBHfBeKearKiQcDQVdjKgx1xil3GWp5JqpHBFCjqg4yA==
+  dependencies:
+    "@mediapipe/tasks-vision" "1.0.1"
 
 "@xylink/xy-whiteboard@^1.0.3":
   version "1.0.3"

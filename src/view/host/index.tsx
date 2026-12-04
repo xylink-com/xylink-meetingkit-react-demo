@@ -19,14 +19,20 @@ export default function MeetingHostRoute() {
     (async () => {
       try {
         if (!uiMeetingKit.getClient()) {
-          const { server = SERVER, clientId: cid, clientSecret: cse, extId: eId } =
-            uiMeetingKit.getSettingConfig();
+          const {
+            server = SERVER,
+            serverFailover,
+            clientId: cid,
+            clientSecret: cse,
+            extId: eId,
+          } = uiMeetingKit.getSettingConfig();
 
           await uiMeetingKit.createClient({
             clientId: cid || ACCOUNT.clientId,
             clientSecret: cse || ACCOUNT.clientSecret,
             extId: eId || ACCOUNT.extId,
             server: server || SERVER,
+            serverFailover,
           });
         }
 

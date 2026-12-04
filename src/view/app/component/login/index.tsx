@@ -5,7 +5,15 @@ import { useState } from 'react';
 import { Row, Form } from 'antd';
 import { SettingOutlined } from '@ant-design/icons';
 import { IUser } from '../../../../type/index.type';
-import { LOGIN_TYPE, SettingConfigKey, XYButton, XYCheckbox, XYInput, XYMeetingSettingComp } from '@xylink/meetingkit';
+import {
+  LOGIN_TYPE,
+  SettingConfigKey,
+  XYButton,
+  XYCheckbox,
+  XYInput,
+  XYMeetingSettingComp,
+  uiMeetingKit,
+} from '@xylink/meetingkit';
 import { LOGIN_TYPE_MAP } from '../../../../utils/enum';
 import { DEFAULT_LOGIN_TYPE } from '../../../../utils/config';
 
@@ -27,9 +35,17 @@ const Login = (props: IProps) => {
     setSettingVisible(!settingVisible);
   };
 
-  const onChangeSetting = (data: { [key in SettingConfigKey]?: any }) => {
+  const onChangeSetting = async (data: { [key in SettingConfigKey]?: any }) => {
     if (data.loginType) {
       onChangeInput(data.loginType, 'loginType');
+    }
+    // 双域名容灾配置变更后销毁旧客户端，使下次入会以新配置重新初始化
+    if ('serverFailover' in data && uiMeetingKit.getClient()) {
+      try {
+        await uiMeetingKit.destroy();
+      } catch (err) {
+        console.warn('[Login] destroy client failed after serverFailover change:', err);
+      }
     }
   };
 
@@ -210,7 +226,11 @@ const Login = (props: IProps) => {
         visible={settingVisible}
         onVisibleChange={setSettingVisible}
         onChange={onChangeSetting}
-        options={{ common: { loginType: true }, server: true }}
+        options={{
+          common: { loginType: true },
+          device: { showVirtualDeviceSetting: false },
+          server: { showClientInfo: true, showServerFailover: true },
+        }}
         showAllOptions={true}
       />
     </>
